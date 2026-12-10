@@ -17,4 +17,5 @@ Route::middleware('auth:sanctum')
     Route::post('/logout', [LoginController::class, 'logout']);
     Route::get('/productos', [ProductoController::class, 'index']);
     Route::get('/productos/{id}', [ProductoController::class, 'show']);
+    Route::post('/productos', [ProductoController::class, 'store']);
 });

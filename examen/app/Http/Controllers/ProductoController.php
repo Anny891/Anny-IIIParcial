@@ -31,6 +31,16 @@ class ProductoController extends Controller
     public function store(Request $request)
     {
         //
+    
+        $dato = $request->validate([
+            'codigo' => 'required|string|max:20|unique:productos',
+            'nombre' => 'required|string|max:100',
+            'precio' => 'required|numeric|min:0',
+            'stock' => 'required|integer|min:0'
+        ]);
+
+        $producto = Producto::create($dato);
+        return response()->json($producto, 201);
     }
 
     /**
