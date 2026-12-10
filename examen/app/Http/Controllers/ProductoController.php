@@ -84,5 +84,8 @@ class ProductoController extends Controller
     public function destroy(string $id)
     {
         //
+        $producto = Producto::findOrFail($id);
+        $producto->delete();
+        return response()->noContent();
     }
 }
