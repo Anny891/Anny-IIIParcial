@@ -9,3 +9,9 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::post('/login', [LoginController::class, 'login']);
+
+Route::middleware('auth:sanctum')
+    ->group(function () {
+    Route::get('/me', [LoginController::class, 'me']);
+    Route::post('/logout', [LoginController::class, 'logout']);
+});

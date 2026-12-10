@@ -34,9 +34,22 @@ class LoginController extends Controller
             'expires_at' => 7200,
             'user' => $user
         ]);
+      
+    }
 
-       
+    public function me(Request $request){
+        $user = $request->user();
+        return response()->json([
+            'user' => $user
+        ]);
+    }
 
-        
+    public function logout(Request $request)
+    {
+        $request->user()->currentAccessToken()->delete();
+
+        return response()->json([
+            'message' => 'Sesión cerrada correctamente'
+        ]);
     }
 }
